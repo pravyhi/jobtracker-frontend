@@ -1,0 +1,288 @@
+/* ===== GLOBAL PAGE STYLE ===== */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1e293b 0, #020617 45%, #000 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: #e5e7eb;
+}
+
+/* ===== MAIN CARD ===== */
+.app {
+  width: 100%;
+  max-width: 1000px;
+  margin: 36px 16px 48px;
+  background: radial-gradient(circle at top left, #111827 0, #020617 55%);
+  border-radius: 24px;
+  padding: 26px 26px 32px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  box-shadow: 0 26px 70px rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(18px);
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.app:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 32px 80px rgba(15, 23, 42, 0.95);
+}
+
+/* ===== TITLES ===== */
+h1 {
+  text-align: center;
+  margin: 0 0 6px;
+  font-size: 28px;
+  letter-spacing: 0.05em;
+}
+
+.app > p.subtitle {
+  text-align: center;
+  margin: 0 0 22px;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+/* ===== FORM ===== */
+.job-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.job-form input,
+.job-form select,
+.job-form button {
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid #374151;
+  font-size: 14px;
+  background: rgba(15, 23, 42, 0.96);
+  color: #e5e7eb;
+  outline: none;
+  transition: all 0.18s ease-out;
+}
+
+.job-form input::placeholder {
+  color: #6b7280;
+}
+
+.job-form input:focus,
+.job-form select:focus {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.6);
+  transform: translateY(-1px);
+}
+
+/* main action button */
+.job-form button[type="submit"] {
+  background: linear-gradient(135deg, #fbbf24, #f97316);
+  border: none;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.job-form button[type="submit"]:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* cancel button */
+.job-form button[type="button"] {
+  background: transparent;
+  border: 1px solid #6b7280;
+  color: #e5e7eb;
+  cursor: pointer;
+}
+
+.job-form button[type="button"]:hover {
+  background: rgba(55, 65, 81, 0.85);
+  transform: translateY(-1px);
+}
+
+/* stack form on small screens */
+@media (max-width: 720px) {
+  .job-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== HEADER + FILTER BAR ===== */
+.jobs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.jobs-header h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.filter-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.filter-wrapper span {
+  color: #9ca3af;
+}
+
+.filter-wrapper select {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #4b5563;
+  background: #020617;
+  color: #e5e7eb;
+  font-size: 13px;
+  transition: all 0.15s ease-out;
+}
+
+.filter-wrapper select:focus {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.4);
+}
+
+.filter-wrapper button {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #3b82f6;
+  background: transparent;
+  color: #bfdbfe;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.16s ease-out;
+}
+
+.filter-wrapper button:hover {
+  background: rgba(37, 99, 235, 0.25);
+  transform: translateY(-1px);
+}
+
+/* ===== TABLE ===== */
+.jobs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.jobs-table thead {
+  background: linear-gradient(to right, #111827, #020617);
+}
+
+.jobs-table th,
+.jobs-table td {
+  border: 1px solid rgba(55, 65, 81, 0.95);
+  padding: 9px 10px;
+  text-align: left;
+}
+
+.jobs-table th {
+  font-weight: 500;
+  color: #e5e7eb;
+}
+
+.jobs-table tbody tr:nth-child(odd) {
+  background: rgba(15, 23, 42, 0.98);
+}
+
+.jobs-table tbody tr:nth-child(even) {
+  background: rgba(17, 24, 39, 0.96);
+}
+
+.jobs-table tbody tr {
+  transition: background 0.16s ease-out, transform 0.08s ease-out,
+    box-shadow 0.16s ease-out;
+}
+
+.jobs-table tbody tr:hover {
+  background: rgba(30, 64, 175, 0.8);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.9);
+}
+
+/* ===== STATUS PILLS ===== */
+.status-pill {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
+}
+
+.status-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.5);
+}
+
+.status-applied {
+  background: rgba(59, 130, 246, 0.22);
+  color: #dbeafe;
+}
+
+.status-interview {
+  background: rgba(16, 185, 129, 0.22);
+  color: #bbf7d0;
+}
+
+.status-rejected {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fecaca;
+}
+
+.status-selected {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fef3c7;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.edit-btn,
+.delete-btn {
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: none;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.16s ease-out;
+}
+
+.edit-btn {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  margin-right: 4px;
+}
+
+.edit-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.delete-btn {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: white;
+}
+
+.delete-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* ===== EMPTY / LOADING TEXT ===== */
+.app p {
+  font-size: 14px;
+  color: #9ca3af;
+}
